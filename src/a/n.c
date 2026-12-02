@@ -8,6 +8,8 @@
 #include <a/ik.h>
 #include <a/f.h>
 #include <a/fncdcls.h>
+
+extern I xfpechk(C *,I);
 #include <a/x.h>
 #include <a/arthur.h>
 #include <stdio.h>

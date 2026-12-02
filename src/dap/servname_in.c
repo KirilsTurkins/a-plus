@@ -13,6 +13,7 @@
  */
 
 /* header file inclusions */
+#include <strings.h>
 #include <sys/types.h>
 #include <sys/uio.h>
 #include <dap/notsunos4.h>

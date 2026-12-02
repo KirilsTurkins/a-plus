@@ -10163,7 +10163,10 @@ fi
 
 if test "x$no_x" = "x"; then
    X_INCLUDES="-I$x_includes"
-   X_LIBS="-L$x_libraries -lX11"
+   X_LIBS="-lX11"
+   if test -n "$x_libraries"; then
+      X_LIBS="-L$x_libraries $X_LIBS"
+   fi
 else
    X_INCLUDES=""
    X_LIBS=""

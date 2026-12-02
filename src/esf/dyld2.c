@@ -21,11 +21,14 @@
 #include <a/k.h>
 #include <a/x.h>
 #include <a/fir.h>
+#include <a/fncdcls.h>
 extern void dymeSet();
 extern void dyld2Install();
 extern I dbg_tdyld;
+extern void dyldtrc(C *);
+extern I xinstall(PFI,const C *,I,I,I *,C *);
 
-static int dyld2();
+static I dyld2();
 
 void dyldSlowInstall(argv0)
 char *argv0;
@@ -36,7 +39,7 @@ char *argv0;
   return;
  }
 
-static int dyld2(sharedobj, bindings)
+static I dyld2(sharedobj, bindings)
   char *sharedobj;	/* Name of shared object to load in */
   A bindings;		/* Bindings from c/f77 to A names/types */
 {

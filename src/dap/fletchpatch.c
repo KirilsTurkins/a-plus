@@ -16,6 +16,7 @@
  */
 
 /* header file inclusions */
+#include <strings.h>
 #include <dap/balloc.h>
 #include <dap/misc.h>
 #include <dap/fletch.h>

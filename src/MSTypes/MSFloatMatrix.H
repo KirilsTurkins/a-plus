@@ -201,12 +201,12 @@ public:
   MSTypeVector<double> rowAt(unsigned row_)  const;
   MSTypeVector<double> columnAt(unsigned column_) const;
   
-  MSTypeMatrix<double>& allElementsDo(ElementWiseFunction,void *clientData_=0);
+  MSTypeMatrix<double>& allElementsDo(ElementWiseFunction,void *clientData_);
   MSTypeMatrix<double>& allElementsDo(MathFunction);
   friend MSTypesExport MSTypeMatrix<double> allElementsDo(const MSTypeMatrix<double>&,MathFunction);
   friend MSTypesExport MSTypeMatrix<double> allElementsDo(const MSTypeMatrix<double>&,
 					     ElementWiseFunction,
-					     void *clientData_=0);
+					     void *clientData_);
   MSTypeMatrix<double>& sin(void);
   MSTypeMatrix<double>& sinh(void);
   MSTypeMatrix<double>& cos(void);

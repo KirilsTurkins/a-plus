@@ -25,6 +25,29 @@
 #include <a/arthur.h>
 extern I Tf;
 
+extern void dapinit(void);
+extern I setk1(I);
+extern I ai(I);
+extern void releaseCodeSet(C *);
+extern void uextInstall(void);
+extern void ovliInstall(void);
+extern void dyldSlowInstall(C *);
+extern void esfInstall(void);
+extern void CppInstall(void);
+extern void cInstall(void);
+extern void sysInstall(void);
+extern void binaryInstall(void);
+extern void s_backingStoreOption(int);
+extern void XaInstall(void);
+extern void sInstall(void);
+extern void ipcInstall(void);
+extern void setfunc_dst(void (*)(V));
+extern void setfunc_xf(void (*)(void));
+extern void setfunc_xup(void (*)(V,A,A,A,I,I));
+extern void setfunc_vfy(I (*)(V,A));
+extern void setfunc_disable(void (*)(void));
+extern void setfunc_enable(void (*)(void));
+
 /* internal macro declarations */
 #define ACKNOWLEDGE_LICENSE_FILE  ".apluslicok"
 #define BANNER "A+"
@@ -78,6 +101,7 @@ static I _atmp_mode = WS_ATMP_SHARED;
 
 #ifdef _INTERPRETER_ONLY
 #include <sys/select.h>
+extern void sbi(void), pr(void);
 static void getm()
 {
   fd_set read_fd;
@@ -585,23 +609,27 @@ static void argvInstall(I argc, C** argv, I offset)
 }
 
 #if defined(_INTERPRETER_ONLY)
-void no_op(void){};
+void no_op(void) {}
+static void no_op_dst(V v) {}
+static void no_op_xup(V v, A d, A i, A p, I r, I uf) {}
+static I no_op_verify(V v, A a) { return 0; }
 void initCallouts(void)
 {
   extern void stdinDisable(), stdinEnable();
 
-  setfunc_dst(no_op);
+  setfunc_dst(no_op_dst);
   setfunc_xf(no_op);
-  setfunc_xup(no_op);
-  setfunc_vfy(no_op);
+  setfunc_xup(no_op_xup);
+  setfunc_vfy(no_op_verify);
   setfunc_disable(no_op);
   setfunc_enable(no_op);
 }
 #else
 void initCallouts(void)
 {
-  extern void destroyVar(), flush(), update(), stdinDisable(), stdinEnable();
-  extern I verify();
+  extern void destroyVar(V), flush(void), update(V,A,A,A,I,I);
+  extern void stdinDisable(void), stdinEnable(void);
+  extern I verify(V,A);
 
   setfunc_dst(destroyVar);
   setfunc_xf(flush);

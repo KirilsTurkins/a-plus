@@ -176,7 +176,7 @@ Z void pipeOps(C *ss)
   cmdstr=cl(u=bl(varname=dlb(ss))),*u=0;
   for(i=0;varname[i];i++)
   {
-    if( isal(varname[i]) || ( i && isan(varname[i]) ) ) continue;
+    if( isal(varname[i]) || ( i && isdi(varname[i]) ) ) continue;
     if( varname[i]=='.' && i!=(strlen((DEV_STRARG)varname)-1) && !cxflag) 
     {
       cxflag=1; continue;
@@ -222,7 +222,7 @@ Z void pipeOps(C *ss)
         fdStdOut=dup(1);       /* copy stdout */
  
         fd=dup2(fileno(h),1);  /* 1 closed by dup2 */
-        paf(gt(v),0,0);
+        paf((A)gt(v),0,0);
         NL;
  
         fflush(stdout);

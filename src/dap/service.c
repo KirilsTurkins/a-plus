@@ -163,7 +163,7 @@ ServEntDestroy(ServEnt * sp)
 }
 
 /* For backward compatibility with old (depricated) interface */
-get_service_by_name(char *name, char **host, long int *program, char **protocol)
+int get_service_by_name(char *name, char **host, long int *program, char **protocol)
 {
   if ((GetService(name) < 0)
       || (NextService(host, program, protocol) < 0))

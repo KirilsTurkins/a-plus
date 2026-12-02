@@ -8,6 +8,7 @@
 /* contributed by Daniel F. Fisher */
 
 /* header file inclusions */
+#include <strings.h>
 #include <a/development.h>
 #include <dap/Warn.h>
 #include <dap/sgnl.h>
@@ -22,7 +23,7 @@ sgnloriginal(int n)
     struct sgnl *p = sgnls + n;
 
     if (p->set != 0) {
-#if defined(HAVE_SVR4)
+#if defined(HAVE_SIGACTION)
       struct sigaction *ovp = &(p->orig);
 
       if (sigaction(n, ovp, (struct sigaction *) (0)) != 0) {

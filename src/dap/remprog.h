@@ -31,6 +31,7 @@ typedef struct {
 # ifdef __cplusplus
 extern "C" {
 # endif
+  extern int getrpbyname(char *, struct remprog **, int *);
   extern int GetService( char * );
   extern int NextService( char **, long *, char ** );
   extern int NextServ( ServEnt * );
@@ -40,6 +41,7 @@ extern "C" {
 }
 # endif
 #else
+  extern int getrpbyname();
   extern int GetService();
   extern int NextService();
   extern int NextServ();

@@ -11,7 +11,7 @@
 #include <dap/buff.h>
 
 /* external function definitions */
-buffputc_r(struct buff * p, char c)
+int buffputc_r(struct buff * p, char c)
 {
   if (p != (struct buff *) (0)) {
     if (p->max - p->put < 1) {

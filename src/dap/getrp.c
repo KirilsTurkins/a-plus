@@ -8,6 +8,7 @@
 /* contributed by Douglas P. Kingston III */
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <ctype.h>
 #include <string.h>
 #include <rpcsvc/ypclnt.h>
@@ -20,9 +21,10 @@ static char *file = "/etc/remprogs";
 static char *val;
 static struct remprog *rps;
 
+int rp_parse_value(char *, struct remprog **, int *);
 static void compress(char *fromptr);
 
-getrpbyname(char *name, struct remprog ** rpp, int *nrpp)
+int getrpbyname(char *name, struct remprog ** rpp, int *nrpp)
 {
   FILE *fp;
   int len, ret;
@@ -68,7 +70,7 @@ getrpbyname(char *name, struct remprog ** rpp, int *nrpp)
   return (ret);			/* return YP error */
 }
 
-rp_parse_value(char *value, struct remprog ** rpp, int *nrpp)
+int rp_parse_value(char *value, struct remprog ** rpp, int *nrpp)
 {
   char *cp = value;
   char *p;

@@ -5,11 +5,13 @@
 /*                                                                           */
 /*                                                                           */
 /*****************************************************************************/
+#include <string.h>
 #include <unistd.h>
 #include <stdio.h>
 #include <sys/times.h>
 #include <limits.h>
 #include <a/fir.h>
+#include <a/fncdcls.h>
 #include <a/k.h>
 #include <a/x.h>
 
@@ -320,7 +322,7 @@ A ep_profile(A aObj)
 }
 
 void profileInstall()
-{ install(ep_profile,"_profile",A_,1,A_,0,0,0,0,0,0,0);  return; }
+{ install((PFI)ep_profile,"_profile",A_,1,A_,0,0,0,0,0,0,0);  return; }
 
 
 

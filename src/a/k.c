@@ -657,7 +657,7 @@ I xis(E e)
 /*	printf("w = %ld\n", w) ; */
   if(!n) {
 	Glbrtn = (void *)w ;
-	longjmp(J,(int)w);
+	longjmp(*J,(int)w);
 	}
   for(*--Y=w;
       !(!QE(a)?set(a,ic((A)w),1):
@@ -671,7 +671,7 @@ I xis(E e)
 I xis(E e)
 {
   I n=e->n-1,a=*e->a,w=e->a[n];
-  EV(w)if(!n)_longjmp(J,w);
+  EV(w)if(!n)_longjmp(*J,w);
   for(*--Y=w;
       !(!QE(a)?set(a,ic((A)w),1):
 	(e=XE(a),e->f==MN(7))?lst(e->n,e->a,(A)w):

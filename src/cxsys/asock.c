@@ -7,6 +7,8 @@
 /*****************************************************************************/
 #include <a/development.h>
 #include <stdio.h>
+#include <unistd.h>
+#include <string.h>
 #include <signal.h>
 #include <netdb.h>
 #include <errno.h>
@@ -21,6 +23,7 @@
 #include <sys/filio.h>
 #endif
 
+#include <a/m.h>
 #include <a/k.h>
 #include <a/fncdcls.h>
 #include <a/x.h>

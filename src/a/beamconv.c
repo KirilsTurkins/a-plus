@@ -11,6 +11,7 @@
  * formats of mmap'd files used by A+
  */
 
+#include <string.h>
 #include <a/fncdcls.h>
 #include <sys/types.h>
 #include <sys/stat.h>

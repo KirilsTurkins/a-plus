@@ -10,6 +10,7 @@
 /*****************************************************************************/
 
 #include <stdlib.h>
+#include <setjmp.h>
 /* #include <a/arthur.h> */
 
 typedef long I;
@@ -46,11 +47,7 @@ typedef I (*PFI_AAI)(A,A,I);
 typedef A (*PFA_A)(A);
 typedef A (*PFA_AA)(A,A);
 
-#if (_MIPS_SZLONG == 64) || defined(__alpha) || defined(__ia64) || defined(__x86_64)
-typedef unsigned long * jmptype;
-#else
-typedef int * jmptype;
-#endif
+typedef jmp_buf *jmptype;
 
 /* atmp Memory mode */
 #define WS_ATMP_SHARED    (0)

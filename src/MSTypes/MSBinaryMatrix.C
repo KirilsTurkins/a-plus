@@ -832,7 +832,7 @@ MSBinaryMatrix stack(const MSBinaryMatrix& aBinaryMatrix_,const MSBinaryMatrix& 
      unsigned char *dp=d->elements();
      unsigned char *mp=aBinaryMatrix_.data();
      unsigned char *row=aBinaryMatrix_.data()+aBinaryMatrix_.columns();
-     if (mp>0)
+     if (mp!=0)
       {
 	do
 	 {
@@ -842,7 +842,7 @@ MSBinaryMatrix stack(const MSBinaryMatrix& aBinaryMatrix_,const MSBinaryMatrix& 
       }
      mp=bBinaryMatrix_.data();
      row=bBinaryMatrix_.data()+bBinaryMatrix_.columns();
-     if (mp>0)
+     if (mp!=0)
       {
 	do
 	 {
@@ -869,7 +869,7 @@ MSBinaryMatrix& MSBinaryMatrix::stack(const MSBinaryMatrix& aBinaryMatrix_)
      unsigned char *dp=d->elements();
      unsigned char *mp=data();
      unsigned char *row=data()+columns();
-     if (mp>0)
+     if (mp!=0)
       {
 	do
 	 {
@@ -879,7 +879,7 @@ MSBinaryMatrix& MSBinaryMatrix::stack(const MSBinaryMatrix& aBinaryMatrix_)
       }
      mp=aBinaryMatrix_.data();
      row=aBinaryMatrix_.data()+aBinaryMatrix_.columns();
-     if (mp>0)
+     if (mp!=0)
       {
         do
          {
@@ -917,7 +917,7 @@ MSBinaryMatrix adjoin(const MSBinaryMatrix& aBinaryMatrix_,const MSBinaryMatrix&
      unsigned char *dp=d->elements();
      unsigned char *mp=aBinaryMatrix_.data();
      unsigned char *row=aBinaryMatrix_.data()+aBinaryMatrix_.columns();
-     if (mp>0)
+     if (mp!=0)
       {
 	do 
 	 {
@@ -929,7 +929,7 @@ MSBinaryMatrix adjoin(const MSBinaryMatrix& aBinaryMatrix_,const MSBinaryMatrix&
      dp=d->elements()+aBinaryMatrix_.columns();
      mp=bBinaryMatrix_.data();
      row=bBinaryMatrix_.data()+bBinaryMatrix_.columns();
-     if (mp>0)
+     if (mp!=0)
       {
 	do
 	 {
@@ -957,7 +957,7 @@ MSBinaryMatrix& MSBinaryMatrix::adjoin(const MSBinaryMatrix& aBinaryMatrix_)
      unsigned char *dp=d->elements();
      unsigned char *mp=data();
      unsigned char *row=data()+columns();
-     if (mp>0)
+     if (mp!=0)
       {
 	do 
 	 {
@@ -969,7 +969,7 @@ MSBinaryMatrix& MSBinaryMatrix::adjoin(const MSBinaryMatrix& aBinaryMatrix_)
      dp=d->elements()+columns();
      mp=aBinaryMatrix_.data();
      row=aBinaryMatrix_.data()+aBinaryMatrix_.columns();
-     if (mp>0)
+     if (mp!=0)
       {
 	do
 	 {

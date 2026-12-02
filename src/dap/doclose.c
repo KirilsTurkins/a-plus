@@ -8,6 +8,7 @@
 /* contributed by Daniel F. Fisher */
 
 /* header file inclusions */
+#include <unistd.h>
 #include <errno.h>
 #include <dap/Warn.h>
 #include <dap/misc.h>

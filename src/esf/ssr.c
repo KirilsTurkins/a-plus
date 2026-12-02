@@ -46,7 +46,7 @@ gst(C *s,I len)
  *
  */
 
-I *kmp_table(p, tlen) UC *p;
+I *kmp_table(p, tlen) UC *p; int tlen;
 {
   I *next;
   int i,j,o=tlen-1;

@@ -5,6 +5,7 @@
 /*                                                                           */
 /*                                                                           */
 /*****************************************************************************/
+#include <unistd.h>
 #include <a/development.h>
 #include <stdio.h>
 #include <string.h>
@@ -23,6 +24,14 @@
 
 #undef ENTRYPOINT
 #define ENTRYPOINT static
+
+extern I issfdups(A);
+extern I mf_info(A,I *,C **);
+extern I mapIn(C *,I);
+extern C *ttmv(I,I *,I *,I);
+extern I xslu(C *);
+extern void sad(V,A);
+extern I packtrc(C *,C *,I);
 
 extern CX cxlu();
 extern V vlu();
@@ -231,7 +240,7 @@ I hashfree(ht)HT ht;
 /* egoha(0 is a copy of ha() from att.c.  It is copied here for
  * isolation from future changes in att.c.
  */
-Z egoha(n)
+Z int egoha(n)
 C *n;
 {
 	unsigned long h = 0, c;
@@ -887,7 +896,7 @@ SUBROUTINE
 void thawAbeam(tid)IDE tid;
 {
   I *ptr=(I*)(Zpack.ice+tid->ftell);
-  tid->p=mapIn(ptr+2,ptr[0]);
+  tid->p=mapIn((C *)(ptr+2),ptr[0]);
 }
 
 SUBROUTINE 

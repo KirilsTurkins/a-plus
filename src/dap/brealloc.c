@@ -14,6 +14,7 @@
 #include <malloc.h>
 #endif
 
+#include <unistd.h>
 #include <errno.h>
 #include <string.h>
 #include <dap/Warn.h>

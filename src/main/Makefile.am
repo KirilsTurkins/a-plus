@@ -37,7 +37,8 @@ aplus_LDADD = \
 	$(top_srcdir)/src/dap/libdap.la \
 	$(top_srcdir)/src/MSGUI/libMSGUI.la \
 	$(top_srcdir)/src/MSIPC/libMSIPC.la \
-	$(top_srcdir)/src/MSTypes/libMSTypes.la 
+	$(top_srcdir)/src/MSTypes/libMSTypes.la \
+	$(X_LIBS)
 
 aplus_LDFLAGS = \
 	-L$(top_srcdir)/src/IPC \
@@ -51,8 +52,7 @@ aplus_LDFLAGS = \
 	-L$(top_srcdir)/src/dap \
 	-L$(top_srcdir)/src/MSGUI \
 	-L$(top_srcdir)/src/MSIPC \
-	-L$(top_srcdir)/src/MSTypes \
-	$(X_LIBS) $(LIBS)
+	-L$(top_srcdir)/src/MSTypes
 
 install-exec-hook:
 	mv $(DESTDIR)$(bindir)/aplus $(DESTDIR)$(bindir)/a+

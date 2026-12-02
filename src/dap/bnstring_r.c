@@ -14,6 +14,8 @@
 
 /* header file inclusions */
 #if !defined(__cfront)
+#include <string.h>
+#include <strings.h>
 #include <stdarg.h>
 #endif
 #include <dap/balloc.h>

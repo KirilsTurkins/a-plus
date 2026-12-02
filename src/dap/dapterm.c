@@ -8,6 +8,8 @@
 /* contributed by Daniel F. Fisher */
 
 /* header file inclusions */
+#include <string.h>
+#include <strings.h>
 #include <dap/balloc.h>
 #include <dap/tod.h>
 #include <dap/node.h>

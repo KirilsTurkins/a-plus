@@ -293,7 +293,7 @@ C *dlb(C *s){for(;issp(*s);++s);R s;}
 C *ssym(C *s){for(;isan(*++s)||*s=='.';);R s;}
 C *cl(C *s){for(;s=dlb(s),CCtest(s);)for(;*++s&&*s!='\n';);R s;}
 C *bl(C *s){for(;*s&&!issp(*s);++s);R s;}
-void tc(I *t){for(;t>tb;)if(!ispu(*--t))dc((A)*t);longjmp(J,-2);}
+void tc(I *t){for(;t>tb;)if(!ispu(*--t))dc((A)*t);longjmp(*J,-2);}
 Z C *ts[]={"wsfull","stack","undefined","MAX args: 9","( nesting too deep"};
 
 /* trr modified to replace c at *e, to restore string element which has
@@ -489,7 +489,7 @@ C *nx(C* t){R s=t,bal(1),s;}
 Z void de(void)
 {
   I a=exm(s,APL);
-  if(q==-1&&J)u--,longjmp(J,-1);
+  if(q==-1&&J)u--,longjmp(*J,-1);
   q=0;
   if(a)ff((A)a),dc((A)a);
   k_tm(0);
@@ -502,7 +502,7 @@ C *sj(C *s,I j){R strncpy(sb,s,j),sb[j]=0,sb;}
 Z I u_f1(FILE *f)
 {
   I n=sb+sizeof(sb)-b;
-  if(Reset) --Reset, --u, longjmp(J, -3); 
+  if(Reset) --Reset, --u, longjmp(*J, -3);
   if(EoF=!fgets(b,n,f?f:stdin)){if(f)R 0;exit(1);}
   if(v&&!b[2]&&(*b=='\375'||*b=='$'))R sbi(),0;
   if (n==strlen(b)+1)
@@ -543,7 +543,7 @@ Z I go(void)
       else Reset=u;
       R 0;
     }  
-    else --u,longjmp(J,r?r:-3);
+    else --u,longjmp(*J,r?r:-3);
   } 
   R de(),0;
 }
@@ -590,7 +590,7 @@ Z void prr(I i,A a)
   q=0;
   H("%s[error] ",CC);if(i==2)H("%lu",a);else pa((V)a);H(": %s\n",i<0?qs:es[i]);
 }
-I aplus_err(I i,A a){aplus_errno=q=i;if(!Ef||G&&i)longjmp(J,-3);
+I aplus_err(I i,A a){aplus_errno=q=i;if(!Ef||G&&i)longjmp(*J,-3);
 	       Tf=1;stdinFlagSet(Tf);prr(i,a);ui();R 0;}
 void perr(C *s){perror(s),fflush(stdout);}
 
@@ -600,16 +600,16 @@ Z I tok(void)
   CX c=Cx;
 /*
   jmptype j=J;
-  I *k=K,z=setjmp(J=b)?0:ra(bal(0));
+  I *k=K,z=setjmp(*(J=&b))?0:ra(bal(0));
   R K=k,Cx=c,J=j,z;
 */
    jmptype j=J;
    I *k=K,z;
  
  /**
-   z=setjmp(J=b)?0:ra(bal(0));
+   z=setjmp(*(J=&b))?0:ra(bal(0));
  */
-   if (setjmp(J=b)) {
+   if (setjmp(*(J=&b))) {
      z = 0;
    } else {
      z = ra(bal(0));
@@ -633,7 +633,7 @@ I ez(I a)
    CX c=Cx;
 
   q=0;
-  if(i=setjmp(J=b))
+  if(i=setjmp(*(J=&b)))
   {
     Cx=c;
     if(q && doErrorStack) 
@@ -703,7 +703,7 @@ I pev(I a)
  I g=G;A z;
  G=Gf,a=ez(a),G=g;
  if(!a&&!q)
-   longjmp(J,-3);
+   longjmp(*J,-3);
 /*  Replace with call to gvi() */
 /*  z=gv(Et,2); */
 /*  *z->p=(I)gi(q); */
@@ -764,12 +764,12 @@ I af(I n){
     x=X,X=Y,j=J,k=K,*++K=(I)fnc;
     DO(fnc->n-1,*--Y=0);
     FIN;
-    if(z=setjmp(J=b))
+    if(z=setjmp(*(J=&b)))
     {
       if(Cx=c,z==-3||z==-1)
 	{
 	  FOUT(2);
-	  if(z==-3)longjmp(j,-3);
+	  if(z==-3)longjmp(*j,-3);
 	} 
       else 
 	{
@@ -792,11 +792,11 @@ H1(sg)
 {
   C *t;
   ND1;
-  if(qz(a))longjmp(J,-3);
+  if(qz(a))longjmp(*J,-3);
   t=stringFromAobj(a);
   Q(!t||!a->c,9);
   qs=si(t)->n;
-  longjmp(J,q=-1);
+  longjmp(*J,q=-1);
   R -1;
 }
 void frep(A f){strcpy((C *)(f->p[f->n+1]=(I)mab(1+strlen(r))),r);}

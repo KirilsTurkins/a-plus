@@ -20,7 +20,7 @@ sgnldefault(int n)
 
   if ((n >= 1) && (n < NSIG)) {
     struct sgnl *p = sgnls + n;
-#if defined(HAVE_SVR4)
+#if defined(HAVE_SIGACTION)
     struct sigaction *ovp;
     struct sigaction vec;
 

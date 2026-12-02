@@ -999,8 +999,8 @@ I v_data(MSWidgetView *pWidgetView_,A a_)
 
 } 
 
-extern "C" int verify(V v_,A a_);
-int verify(V v_,A a_)
+extern "C" I verify(V v_,A a_);
+I verify(V v_,A a_)
 {
   MSBoolean r=MSFalse;
   if (v_->attr!=0)

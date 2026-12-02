@@ -130,7 +130,7 @@ MSBoolean MSProtocolConnection<Type>::establish(void)
 #endif
    {
      MSMessageLog::warningMessage("MSProtocolConnection: getpeername failed: %s\n",
-                                  (errno<sys_nerr)?sys_errlist[errno]:"unknown error");
+                                  strerror(errno));
      close();
      return MSFalse;
    }

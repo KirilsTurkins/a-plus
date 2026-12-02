@@ -17,6 +17,7 @@
  */
 
 
+#include <string.h>
 #include <pthread.h>		/* Needed for locking in *_cover()  */
 #include <stdio.h>
 #include <stdlib.h>

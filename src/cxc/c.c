@@ -7,6 +7,8 @@
 /*                                                                           */
 /*****************************************************************************/
 
+#include <string.h>
+#include <strings.h>
 #include <a/development.h>
 #include <stdio.h>
 
@@ -17,6 +19,8 @@
 #include <a/arthur.h>
 #include <dap/balloc.h>
 #include "cxc.h"
+
+extern void cformInstall(void);
 
 static char *alignment_origin();
 static A retrieve_field();

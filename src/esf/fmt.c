@@ -23,6 +23,8 @@
 #include <a/ik.h>
 #include <a/x.h>
 #include <a/fir.h>
+#include <a/fncdcls.h>
+#include <dap/Warn.h>
 
 #define DATAINC 100
 

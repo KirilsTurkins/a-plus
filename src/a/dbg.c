@@ -14,6 +14,8 @@
 #include <a/ik.h>
 #include <a/f.h>
 #include <a/fncdcls.h>
+
+extern void dbg_mfa(void);
 #include <a/x.h>
 #include <a/fir.h>
 #include <a/arthur.h>

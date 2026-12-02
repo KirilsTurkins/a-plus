@@ -8,10 +8,10 @@
 
 void sysInstall()
 {
-  eponymousInstall();
-  asockInstall();
-  sfeInstall();
-  impexpInstall();
+  void eponymousInstall(void);
+  void asockInstall(void);
+  void sfeInstall(void);
+  void impexpInstall(void);
 }
 
 

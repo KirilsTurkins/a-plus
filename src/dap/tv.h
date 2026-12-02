@@ -21,6 +21,7 @@
 # ifdef __cplusplus
 extern "C" {
 # endif
+  extern int tvcmp(struct timeval *,struct timeval *);
   extern int tvdiff(struct timeval *,struct timeval *,struct timeval *);
   extern int tvnorm(struct timeval *);
   extern char *tvstring(struct timeval *);
@@ -29,6 +30,7 @@ extern "C" {
 }
 # endif
 #else
+  extern int tvcmp();
   extern int tvdiff();
   extern int tvnorm();
   extern char *tvstring();

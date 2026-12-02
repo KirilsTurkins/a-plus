@@ -91,14 +91,14 @@ ep_flat( a) register A a;
   R z;
 }
 
-Z quasisf(a)A a;{A s,d;if(!(QA(a)&&Et==a->t&&2==a->n))R 0;
+Z int quasisf(a)A a;{A s,d;if(!(QA(a)&&Et==a->t&&2==a->n))R 0;
 s=(A)*a->p;d=(A)a->p[1];
 R (!QF(s))&&(!QF(d))&&(qz(s)&&qz(d)||sym(s)&&s->n==d->n&&s->r<2&&d->r<2);}
 
 /* purebox() is and/QA(a), while fsy is and/QF(a) */
-Z purebox(a)A a;{if(!QA(a)||Et!=a->t)R 0;DO(a->n,if(!QA(a->p[i]))R 0)R 1;}
+Z int purebox(a)A a;{if(!QA(a)||Et!=a->t)R 0;DO(a->n,if(!QA(a->p[i]))R 0)R 1;}
 
-Z nodups(a)A a;{
+Z int nodups(a)A a;{
   A iota;
   I i,j,nodup=1,ni=a->n;
   if(50>=a->n) {
@@ -111,7 +111,7 @@ Z nodups(a)A a;{
   R nodup;
 }
 
-Z issf(a)A a;{A s,d;if(!(QA(a)&&Et==a->t&&2==a->n))R 0;
+Z int issf(a)A a;{A s,d;if(!(QA(a)&&Et==a->t&&2==a->n))R 0;
 s=(A)*a->p;d=(A)a->p[1];
 R(!QF(s))&&(!QF(d))&&
   (qz(s)&&qz(d)||sym(s)&&s->n==d->n&&1>=s->r&&1>=d->r&&purebox(d)&&nodups(s));
@@ -124,7 +124,7 @@ R(!QF(s))&&(!QF(d))&&
   (qz(s)&&qz(d)||sym(s)&&s->n==d->n&&1>=s->r&&1>=d->r&&purebox(d));
 }
 
-ep_issf(a) register A a;{R issf(a)?1:0;}
+int ep_issf(a) register A a;{R issf(a)?1:0;}
 
 ENTRYPOINT
 A

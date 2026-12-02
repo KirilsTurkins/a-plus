@@ -8,6 +8,8 @@
 /* contributed by Daniel F. Fisher */
 
 /* header file inclusions */
+#include <strings.h>
+#include <unistd.h>
 #include <a/development.h>
 #include <sys/param.h>
 #if defined(HAVE_SVR4)

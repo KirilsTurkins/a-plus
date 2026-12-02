@@ -171,7 +171,7 @@ matrix_quadfi( cm, nrows, ncol, outbool, outdata, olen, commas)
 static C sfibuf[SFIBUFSIZE];  
 
 SUBROUTINE
-commavet(s,se)char *s,*se;
+int commavet(s,se)char *s,*se;
 {
   I intvl=3,dec_pt=0,coms=0,need_dec=0;
   /* H("check: commavet [%s] s:%d se:%d\n",s,s,se); */
@@ -212,7 +212,7 @@ commavet(s,se)char *s,*se;
   
 
 SUBROUTINE
-A scalar_quadfi(ostr, commas, dyna) char *ostr; I commas;
+A scalar_quadfi(ostr, commas, dyna) char *ostr; I commas; int dyna;
 {
   F num;I parin=FALSE,noerror=TRUE,coms=FALSE,hitnum=FALSE;
   C c,*str=dyna?(C *)balloc(1+strlen((DEV_STRARG)ostr)):sfibuf;

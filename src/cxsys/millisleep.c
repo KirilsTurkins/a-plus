@@ -8,7 +8,7 @@
 #include <stdio.h>
 #include <sys/time.h>
 
-millisleep(i)
+int millisleep(i)
 int i;
 {
 	struct timeval tv;

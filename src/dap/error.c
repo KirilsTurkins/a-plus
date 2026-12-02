@@ -6,6 +6,8 @@
 /*                                                                           */
 /*****************************************************************************/
 
+#include <stdlib.h>
+#include <unistd.h>
 #include <stdio.h>
 #if defined(__cplusplus)
 #include <strings.h>
@@ -71,14 +73,7 @@ fixit(int errnum, char *s, char r[])
 
 	/* error string a la syslog(3) */
       case 'm':
-	if (errnum < 1 || errnum > sys_nerr)
-	  str = "unknown error";
-	else
-#ifdef HAVE_STRERROR
-          str = strerror(errnum);
-#else
-	  str = sys_errlist[errnum];
-#endif
+	str = errnum < 1 ? "unknown error" : strerror(errnum);
 	for (z = str; *z != (char) NULL &&
 	     p < &r[MAXERRSIZE - 1]; *p++ = *z++);
 	cp += 2;

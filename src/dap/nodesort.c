@@ -8,6 +8,8 @@
 /* contributed by Keith W. Iverson */
 
 /* header file inclusions */
+#include <stdlib.h>
+#include <string.h>
 #include <dap/balloc.h>
 #include <dap/node.h>
 #include <dap/kvp.h>

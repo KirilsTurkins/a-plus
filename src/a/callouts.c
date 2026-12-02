@@ -10,6 +10,8 @@
 #include <stdio.h>
 #include <a/k.h>
 #include <fncdcls.h>
+
+extern I xfpechk(C *,I);
 #include <a/arthur.h>
 
 extern I nExternalFPE, suppressFpeDomain;

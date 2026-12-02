@@ -8,6 +8,7 @@
 /* contributed by Daniel F. Fisher */
 
 /* header file inclusions */
+#include <strings.h>
 #include <dap/balloc.h>
 #include <dap/buff.h>
 

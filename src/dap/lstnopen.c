@@ -8,6 +8,7 @@
 /* contributed by Daniel F. Fisher */
 
 /* header file inclusions */
+#include <strings.h>
 #include <sys/types.h>
 #if defined(HAVE_SVR4)
 #include <sys/filio.h>

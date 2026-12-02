@@ -12,5 +12,5 @@
 /* external macro declarations */
 #define RELEASE_CODE 	                "4.22"
 #define OWNER_FULLNAME                  ""
-#define IMDIR                           "/usr/local"
+#define IMDIR                           "/usr/local/aplus-fsf-4.20"
 #endif /* included_main_version_h */

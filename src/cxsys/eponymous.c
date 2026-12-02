@@ -277,7 +277,7 @@ I sysErrno() { R errno; }
 		}
 		
 #else
-A sysErrsym(n){A z=EnumToSymbol(ErrnoTable,n);R qz(z)?(A)gsym("unknown"):z;}
+A sysErrsym(int n){A z=EnumToSymbol(ErrnoTable,n);R qz(z)?(A)gsym("unknown"):z;}
 #endif
 
 A aselect(rfd, wfd, xfd, tmo)
@@ -618,7 +618,7 @@ char *name;
   return z;
 }
 
-fflush_stdout()
+int fflush_stdout()
 {
   fflush(stdout);
 }

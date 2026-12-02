@@ -16,12 +16,12 @@
 
 ###############################################################################
 ###############################################################################
-SHELL = /bin/sh
+SHELL = /bin/bash
 
 srcdir = .
 top_srcdir = ../../../..
 
-prefix = /usr/local
+prefix = /usr/local/aplus-fsf-4.20
 exec_prefix = ${prefix}
 
 bindir = ${exec_prefix}/bin
@@ -63,14 +63,14 @@ NORMAL_UNINSTALL = :
 PRE_UNINSTALL = :
 POST_UNINSTALL = :
 host_alias = 
-host_triplet = i686-pc-linux-gnu
+host_triplet = x86_64-unknown-linux-gnu
 
 EXEEXT = 
 OBJEXT = o
 PATH_SEPARATOR = :
 AMTAR = tar
 AS = @AS@
-AWK = gawk
+AWK = mawk
 CC = gcc
 CXX = g++
 DEPDIR = .deps
@@ -86,11 +86,11 @@ PACKAGE = aplus-fsf
 RANLIB = ranlib
 STRIP = strip
 VERSION = 4.22
-X_INCLUDES = -I/usr/X11R6/include
-X_LIBS = -L/usr/X11R6/lib -lX11
+X_INCLUDES = -I
+X_LIBS = -L -lX11
 am__include = include
 am__quote = 
-install_sh = /ms/dev/aplus/aplus/fsf/src/aplus-fsf-4.22/config/install-sh
+install_sh = /home/kirils/Downloads/a-plus/config/install-sh
 
 graphsdir = $(prefix)/doc/html/tutorials/graphs
 

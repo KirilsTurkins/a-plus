@@ -17,7 +17,7 @@ sgnlproc(void)
 {
   int n;
   struct sgnl *p;
-#if defined(HAVE_SVR4)
+#if defined(HAVE_SIGACTION)
   sigset_t savemask;
   struct sigaction act;
 #else
@@ -27,7 +27,7 @@ sgnlproc(void)
 
   for (n = 1; n < NSIG; n++) {
     if ((p = sgnls + n)->flag) {
-#if defined(HAVE_SVR4)
+#if defined(HAVE_SIGACTION)
       sigaction(n, NULL, &act);
       savemask = act.sa_mask;
       sigemptyset(&act.sa_mask);
