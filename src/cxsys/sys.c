@@ -12,6 +12,8 @@ void sysInstall()
   void asockInstall(void);
   void sfeInstall(void);
   void impexpInstall(void);
+
+  eponymousInstall();
 }
 
 
